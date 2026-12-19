@@ -1,28 +1,49 @@
 # Solaris
 
-Ein Windows-Viewer für VALORANT. Solaris zeigt einen mittigen 4:3-Ausschnitt des Spielfensters auf dem gesamten Hauptmonitor an. Die Windows-Auflösung bleibt erhalten.
+Solaris is a Windows viewer for VALORANT. It stretches the center of the game image horizontally while keeping the edges visible by default. Your desktop resolution stays the same.
 
-[**Solaris.exe herunterladen**](https://github.com/Calriz69/Solaris/releases/latest/download/Solaris.exe)
+[**Download Solaris.exe**](https://github.com/Calriz69/Solaris/releases/latest/download/Solaris.exe)
 
-![Solaris auf einem 1440p-Monitor](preview.png)
+![Solaris showing the recommended 1920 × 1440 crop and the editable shortcut](preview.png)
 
-## Schnellstart
+## Quick start
 
-1. Windows 11 x64 mit einem Breitbild-Hauptmonitor und Direct3D 11 verwenden. Ältere Stretch-Viewer vorher schließen, damit die Tastenkürzel frei sind.
-2. VALORANT auf dem Hauptmonitor im Fenstervollbild mit Desktopauflösung starten.
-3. Solaris.exe öffnen, auf die empfohlene Auflösung klicken und zum Spiel wechseln. Der Klick aktiviert Stretch. Die Ansicht erscheint bei aktivem Spielfenster.
-4. **Strg + Alt + F8** schaltet die Ansicht um. **Strg + Alt + F9** beendet Solaris.
+1. Use Windows 11 x64 with a widescreen primary display and Direct3D 11. Close any older copies of Solaris to free their keyboard shortcuts.
+2. Run VALORANT on your primary display in **Windowed Fullscreen** at desktop resolution.
+3. Open Solaris.exe and select the recommended resolution to enable stretch. Switch back to VALORANT to see the effect.
 
-Solaris nimmt die größte passende 4:3-Fläche mit voller Höhe in Dreierschritten. Bei 1920 × 1080 ergibt das 1440 × 1080, bei 2560 × 1440 sind es 1920 × 1440. Nach einem Auflösungswechsel die Empfehlung erneut wählen.
+| Action | Default shortcut |
+| --- | --- |
+| Toggle stretch | Ctrl + Alt + F8 |
+| Show or hide the menu | Insert |
+| Quit Solaris | Ctrl + Alt + F9 |
 
-## Grenzen
+## Change the toggle shortcut
 
-Die Seiten des Bildes einschließlich Teilen der Benutzeroberfläche werden abgeschnitten. Für Menüs die Ansicht ausschalten. Windows Graphics Capture und die GPU-Ausgabe können zusätzliche Verzögerung verursachen. Die Bildrate hängt vom System ab. Bei schwarzem Bild oder blockierter Aufnahme Solaris schließen. Die App speichert keine Spielbilder und verändert keine Spieldateien.
+Click **Edit** next to **Toggle shortcut**, then press a key, optionally holding Ctrl, Alt or Shift. Press Esc to cancel. You can use letters, digits, numpad digits, function keys except F12, Space, Home, End, Pause, Page Up or Page Down. Insert and Ctrl + Alt + F9 are reserved. If a shortcut is unavailable, the previous binding stays active.
 
-Unabhängiges Projekt ohne Freigabe durch Riot Games. Beachte die geltenden Spielregeln. [Riot beschreibt den früheren 4:3-FOV-Fehler in Patch 9.09](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-9-09/). Solaris skaliert das bereits gerenderte Bild.
+Shortcuts are global while Solaris is running. Choose a combination you do not use for typing or playing. Solaris saves the shortcut in **%LOCALAPPDATA%\Solaris\config.ini**. To reset it, close Solaris and remove the ToggleStretch entry under [Shortcuts]. The default returns on the next launch.
 
-## Selbst kompilieren
+## Display and HUD
 
-Windows x64, w64devkit mit GCC 16.2 und aktuellen MinGW-w64-Headern für Windows Graphics Capture. Im Projektordner mit g++ im PATH unter PowerShell ` .\build.cmd` ausführen. Die Ausgabe ist Solaris.exe.
+Solaris recommends the largest centered 4:3 crop that fits the display. A 1920 × 1080 desktop gives 1440 × 1080. A 2560 × 1440 desktop gives 1920 × 1440. Select the recommendation again after changing display resolution.
 
-MIT-Lizenz, siehe [LICENSE](LICENSE).
+**Protect HUD** keeps the outer quarters, top 10% and bottom 24% at their original positions. The transition compresses parts of the scene between the center and edges. Solaris receives one combined image, so large or repositioned HUD elements may extend into the transition. Turn this option off for a uniform stretch that crops both sides. Toggle stretch off when using game menus.
+
+Windows Graphics Capture and GPU presentation can add latency. Performance depends on your system. Close Solaris if capture is blocked or the image goes black. Solaris does not save gameplay images or modify game files.
+
+Solaris is an independent project with no endorsement from Riot Games. Follow the game rules. [Riot's patch 9.09 notes](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-9-09/) discuss the earlier 4:3 FOV issue. Solaris scales the rendered image.
+
+## Build from source
+
+Use w64devkit with GCC 16.2 and MinGW-w64 headers for Windows Graphics Capture. With g++ on your PATH, run the following in PowerShell from the repository root.
+
+```powershell
+.\build.cmd
+```
+
+The build produces Solaris.exe in the same directory.
+
+## License
+
+[MIT](LICENSE)
